@@ -32,7 +32,7 @@ const EXEC = 'https://script.google.com/macros/s/AKfycbytyknKdLt23R2abglCuxrrCr_
 (function () {
   const KEY = 'athar_app', HEAD = document.head.innerHTML.replace(/<title>[\s\S]*?<\/title>|<style>[\s\S]*?<\/style>/g, '');
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?e=' + encodeURIComponent(EXEC)).catch(() => {});
   // طلب من الخادم بدل google.script.run
   const NET = 'تعذّر الاتصال بالخادم، تحقق من الإنترنت ثم أعد المحاولة';
   function api(fn, args) {
