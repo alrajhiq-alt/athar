@@ -27,7 +27,12 @@ html,body{margin:0;height:100%;background:#F7F7F2;font-family:-apple-system,"Seg
 <script>
 // ============================================================
 //  رابط نشر Apps Script (ينتهي بـ /exec) — هذا السطر الوحيد الذي يُعدّل
-const EXEC = 'https://script.google.com/macros/s/AKfycbytyknKdLt23R2abglCuxrrCr_u_zWjQ1JARVb8WMB9wwuazkjMCqc3hntA7r_bWAgS/exec';
+let EXEC = 'https://script.google.com/macros/s/AKfycbytyknKdLt23R2abglCuxrrCr_u_zWjQ1JARVb8WMB9wwuazkjMCqc3hntA7r_bWAgS/exec';
+// حماية: إن نُسي وضع الرابط نستخدم آخر رابط صحيح محفوظ في الجوال، وإلا نُظهر تنبيهاً واضحاً
+try {
+  if (/^https:\/\/script\.google\.com\//.test(EXEC)) localStorage.setItem('athar_exec', EXEC);
+  else if (localStorage.getItem('athar_exec')) EXEC = localStorage.getItem('athar_exec');
+} catch (e) {}
 // ============================================================
 (function () {
   const KEY = 'athar_app', HEAD = document.head.innerHTML.replace(/<title>[\s\S]*?<\/title>|<style>[\s\S]*?<\/style>/g, '');
@@ -35,6 +40,7 @@ const EXEC = 'https://script.google.com/macros/s/AKfycbytyknKdLt23R2abglCuxrrCr_
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?e=' + encodeURIComponent(EXEC)).catch(() => {});
   // طلب من الخادم بدل google.script.run
   const NET = 'تعذّر الاتصال بالخادم، تحقق من الإنترنت ثم أعد المحاولة';
+  if (!/^https:\/\/script\.google\.com\//.test(EXEC)) { document.addEventListener('DOMContentLoaded', () => { document.body.innerHTML = '<p style="font-family:sans-serif;padding:30px;text-align:center;direction:rtl">لم يُضبط رابط النشر في ملف index.html على GitHub (السطر 30). ضع رابط النشر الذي ينتهي بـ /exec ثم ارفع الملف.</p>'; }); return; }
   function api(fn, args) {
     return fetch(EXEC, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
       .catch(() => { throw new Error(NET); })
